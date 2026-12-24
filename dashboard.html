@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Dashboard</h2>
+<p>Total students: <strong>{{ total }}</strong></p>
+<div class="row g-3 mb-4">
+  {% for x in stats %}
+  <div class="col-md-4"><div class="card p-3">
+    <h5>{{ x.name }}</h5><h3>{{ x.count }} ({{ x.percent }}%)</h3>
+  </div></div>
+  {% endfor %}
+</div>
+<div class="row g-3">
+  <div class="col-md-5"><div class="card p-3"><canvas id="pie"></canvas></div></div>
+  <div class="col-md-7"><div class="card p-3"><canvas id="bar"></canvas></div></div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+const stats = {{ stats|tojson }};
+const labels = stats.map(x => x.name);
+new Chart(document.getElementById("pie"), { type: "pie", data: { labels,
+  datasets: [{ data: stats.map(x => x.count), backgroundColor: ["#198754", "#ffc107", "#dc3545"] }] } });
+new Chart(document.getElementById("bar"), { type: "bar", data: { labels, datasets: [
+  { label: "Avg attendance", data: stats.map(x => x.attendance) },
+  { label: "Avg internal marks", data: stats.map(x => x.internal) },
+  { label: "Avg previous marks", data: stats.map(x => x.previous) }
+] }, options: { scales: { y: { min: 0, max: 100 } } } });
+</script>
+{% endblock %}

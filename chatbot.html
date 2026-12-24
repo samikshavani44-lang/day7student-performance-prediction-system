@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Chatbot</h2>
+{% if g.role == 'admin' %}
+  <input id="roll" list="people" class="form-control mb-3" placeholder="Pick a student or type a roll number">
+  <datalist id="people">
+    {% for p in people %}<option value="{{ p.roll }}">{{ p.name }}</option>{% endfor %}
+  </datalist>
+{% endif %}
+<div id="chat" class="card p-3 mb-3"></div>
+<form id="chat-form" class="input-group" data-url="{{ url_for('chatbot') }}">
+  <input id="message" class="form-control" placeholder="Why was this student predicted to fail?" maxlength="300" required>
+  <button class="btn btn-primary">Send</button>
+</form>
+{% endblock %}

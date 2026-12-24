@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+{% if g.student %}
+  {% set s = g.student %}
+  <h2>Welcome, {{ s.name }} ({{ s.roll }})</h2>
+  <div class="card p-3 my-3">
+    <h4>Prediction: {{ s.prediction }}</h4>
+    <p>Pass {{ s.p_pass }}% · Needs Improvement {{ s.p_improve }}% · Fail {{ s.p_fail }}%</p>
+    <ul>
+      <li>Attendance: {{ s.attendance }}%</li>
+      <li>Internal marks: {{ s.internal }}</li>
+      <li>Assignment completion: {{ s.assignment }}%</li>
+      <li>Study hours per day: {{ s.study_hours }}</li>
+      <li>Previous semester marks: {{ s.previous }}</li>
+    </ul>
+  </div>
+  <a class="btn btn-primary" href="{{ url_for('chatbot') }}">Ask the chatbot</a>
+{% else %}
+  <div class="p-5 bg-white rounded shadow-sm text-center">
+    <h1>Student Performance Prediction System</h1>
+    <p>Predict Pass, Needs Improvement or Fail from academic and attendance data.</p>
+    {% if g.role == 'admin' %}
+      <a class="btn btn-primary" href="{{ url_for('add_student') }}">Add student</a>
+    {% else %}
+      <a class="btn btn-primary" href="{{ url_for('login') }}">Login</a>
+    {% endif %}
+  </div>
+{% endif %}
+{% endblock %}

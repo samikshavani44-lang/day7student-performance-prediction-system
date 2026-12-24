@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{% block heading %}Add student{% endblock %}</h2>
+<form method="post" class="card p-4">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Roll number</label>
+  <input name="roll" value="{{ s['roll'] or '' }}" class="form-control mb-2" maxlength="20"
+         pattern="[A-Za-z0-9\-]+" required>
+  <label>Student name</label>
+  <input name="name" value="{{ s['name'] or '' }}" class="form-control mb-2" minlength="2" maxlength="60" required>
+  {% for key, (label, high) in fields.items() %}
+    <label>{{ label }}</label>
+    <input name="{{ key }}" type="number" step="0.1" min="0" max="{{ high }}"
+           value="{{ s[key] if s[key] is not none else '' }}" class="form-control mb-2" required>
+  {% endfor %}
+  <label>{% block pwlabel %}Student password (min 8 characters){% endblock %}</label>
+  <input name="password" type="password" class="form-control mb-3" minlength="8"
+         {% block pwrequired %}required{% endblock %}>
+  <button class="btn btn-primary">Save and predict</button>
+</form>
+{% endblock %}

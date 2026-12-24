@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<form method="post" class="card p-4 mx-auto" style="max-width:400px">
+  <h3>Login</h3>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <select name="role" class="form-select mb-3">
+    <option value="student">Student</option>
+    <option value="admin">Admin</option>
+  </select>
+  <input name="username" class="form-control mb-3" placeholder="Roll number or admin" required>
+  <input name="password" type="password" class="form-control mb-3" placeholder="Password" required>
+  <button class="btn btn-primary">Login</button>
+</form>
+{% endblock %}

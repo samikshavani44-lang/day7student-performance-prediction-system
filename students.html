@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between mb-3">
+  <h2>Students ({{ total }})</h2>
+  <a class="btn btn-success align-self-center" href="{{ url_for('add_student') }}">Add student</a>
+</div>
+<form class="row g-2 mb-3">
+  <div class="col-md-6"><input name="q" value="{{ q }}" class="form-control" placeholder="Search name or roll number"></div>
+  <div class="col-md-4">
+    <select name="category" class="form-select">
+      <option value="">All categories</option>
+      {% for c in categories %}
+        <option {% if c == category %}selected{% endif %}>{{ c }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-md-2"><button class="btn btn-primary w-100">Search</button></div>
+</form>
+<div class="table-responsive">
+<table class="table table-striped bg-white align-middle">
+  <tr><th>Roll</th><th>Name</th><th>Attend.</th><th>Internal</th><th>Assign.</th>
+      <th>Study hrs</th><th>Previous</th><th>Prediction</th><th>Pass / NI / Fail %</th><th>Actions</th></tr>
+  {% for s in rows %}
+  <tr>
+    <td>{{ s.roll }}</td><td>{{ s.name }}</td><td>{{ s.attendance }}</td><td>{{ s.internal }}</td>
+    <td>{{ s.assignment }}</td><td>{{ s.study_hours }}</td><td>{{ s.previous }}</td>
+    <td><span class="badge text-bg-{{ {'Pass':'success','Fail':'danger'}.get(s.prediction, 'warning') }}">{{ s.prediction }}</span></td>
+    <td>{{ s.p_pass }} / {{ s.p_improve }} / {{ s.p_fail }}</td>
+    <td class="text-nowrap">
+      <a class="btn btn-sm btn-primary" href="{{ url_for('edit_student', sid=s.id) }}">Edit</a>
+      <form method="post" action="{{ url_for('delete_student', sid=s.id) }}" class="d-inline"
+            data-confirm="Delete this student?">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="btn btn-sm btn-danger">Delete</button>
+      </form>
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="10">No students found.</td></tr>
+  {% endfor %}
+</table>
+</div>
+<ul class="pagination flex-wrap">
+  {% for p in range(1, pages + 1) %}
+    <li class="page-item {% if p == page %}active{% endif %}">
+      <a class="page-link" href="{{ url_for('students', page=p, q=q, category=category) }}">{{ p }}</a>
+    </li>
+  {% endfor %}
+</ul>
+{% endblock %}
